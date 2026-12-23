@@ -3,12 +3,379 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<title>頭啖湯</title>
-<!-- Codes printed for the domain's root land on the ordering page, with
-     their ?t= token. -->
-<script>location.replace("order/" + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6efe3">
+<meta name="description" content="First Taste 頭啖湯 — Cantonese double-boiled soups, claypot rice cooked over an open flame, and rich broth noodles in Carnegie, Melbourne.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>First Taste 頭啖湯 · Cantonese soups &amp; claypot rice</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238e2a1f'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23f6efe3' font-family='serif'%3E湯%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #f6efe3;
+    --paper-2: #efe4d2;
+    --ink: #2b211c;
+    --ink-soft: #6a5a4f;
+    --red: #8e2a1f;
+    --red-deep: #6e1f16;
+    --gold: #b8893b;
+    --line: rgba(43, 33, 28, 0.14);
+    --serif: "Songti TC", "Songti SC", "Noto Serif TC", "Noto Serif CJK TC", "Source Han Serif TC", "PMingLiU", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "PingFang TC", "PingFang SC", "Microsoft JhengHei", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; overflow-x: hidden; }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1080px, 100% - 40px); margin: 0 auto; }
+  .zh { font-family: var(--serif); }
+
+  /* ---- Top bar ---- */
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(246, 239, 227, 0.88);
+    backdrop-filter: saturate(160%) blur(10px); -webkit-backdrop-filter: saturate(160%) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .seal {
+    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px;
+    background: var(--red); color: var(--paper); font-family: var(--serif); font-size: 20px; line-height: 1;
+  }
+  .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .logo-text b { font-size: 15px; letter-spacing: 0.04em; }
+  .logo-text span { font-family: var(--serif); font-size: 13px; color: var(--ink-soft); letter-spacing: 0.2em; }
+  .nav { display: flex; gap: 22px; font-size: 14px; font-weight: 600; }
+  .nav a { text-decoration: none; color: var(--ink-soft); }
+  .nav a:hover { color: var(--red); }
+  @media (max-width: 560px) { .nav a:not(.nav-cta) { display: none; } }
+  .nav-cta { color: var(--red) !important; }
+
+  /* ---- Hero ---- */
+  .hero { position: relative; padding: 72px 0 88px; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(60% 60% at 85% 30%, rgba(184, 137, 59, 0.16), transparent 70%),
+      radial-gradient(50% 50% at 10% 90%, rgba(142, 42, 31, 0.10), transparent 70%);
+  }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red);
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+  .hero h1 { margin: 0; font-weight: 400; line-height: 1; }
+  .hero h1 .zh { display: block; font-size: clamp(72px, 14vw, 148px); letter-spacing: 0.06em; color: var(--ink); }
+  .hero h1 .en {
+    display: block; margin-top: 18px; font-family: var(--serif); font-style: italic;
+    font-size: clamp(26px, 4vw, 38px); color: var(--red); letter-spacing: 0.01em;
+  }
+  .lede { max-width: 30em; margin: 26px 0 0; font-size: 17px; line-height: 1.65; color: var(--ink-soft); }
+  .lede .zh { display: block; margin-top: 6px; font-size: 16px; letter-spacing: 0.08em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px;
+    border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none;
+    transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn-red { background: var(--red); color: #fff; box-shadow: 0 6px 18px rgba(142, 42, 31, 0.25); }
+  .btn-red:hover { background: var(--red-deep); transform: translateY(-1px); }
+  .btn-line { border: 1px solid rgba(43, 33, 28, 0.3); }
+  .btn-line:hover { background: rgba(43, 33, 28, 0.05); }
+
+  /* Claypot illustration */
+  .art { position: relative; justify-self: center; width: min(420px, 100%); aspect-ratio: 1; }
+  .art .disc { position: absolute; inset: 6%; border-radius: 50%; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .art .ring { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed rgba(142, 42, 31, 0.3); }
+  .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .steam path { fill: none; stroke: var(--ink-soft); stroke-width: 3; stroke-linecap: round; opacity: 0; animation: steam 4.5s ease-in-out infinite; }
+  .steam path:nth-child(2) { animation-delay: 1.5s; }
+  .steam path:nth-child(3) { animation-delay: 3s; }
+  @keyframes steam {
+    0% { opacity: 0; transform: translateY(14px); }
+    35% { opacity: 0.55; }
+    100% { opacity: 0; transform: translateY(-26px); }
+  }
+  .stamp {
+    position: absolute; right: 2%; bottom: 8%; width: 92px; height: 92px; border-radius: 50%;
+    display: grid; place-items: center; text-align: center; transform: rotate(-10deg);
+    background: var(--red); color: var(--paper); box-shadow: 0 8px 24px rgba(142, 42, 31, 0.3);
+    font-family: var(--serif); font-size: 15px; line-height: 1.25; letter-spacing: 0.12em;
+  }
+  .stamp small { display: block; font-family: var(--sans); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; }
+
+  @media (max-width: 820px) {
+    .hero { padding: 48px 0 64px; }
+    .hero .wrap { grid-template-columns: 1fr; }
+    .art { width: min(300px, 80%); order: -1; }
+  }
+
+  /* ---- Sections ---- */
+  section { padding: 88px 0; }
+  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 44px; flex-wrap: wrap; }
+  .section-head h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 5vw, 48px); line-height: 1.1; }
+  .section-head h2 .zh { display: block; font-size: 0.5em; color: var(--red); letter-spacing: 0.3em; margin-bottom: 8px; }
+  .section-head p { max-width: 26em; margin: 0; color: var(--ink-soft); line-height: 1.6; }
+
+  /* Story strip */
+  .story { background: var(--ink); color: var(--paper); padding: 72px 0; }
+  .story .wrap { display: grid; grid-template-columns: auto 1fr; gap: 48px; align-items: center; }
+  .story .big { font-family: var(--serif); font-size: clamp(56px, 9vw, 96px); writing-mode: vertical-rl; letter-spacing: 0.15em; color: var(--gold); line-height: 1; }
+  .story blockquote { margin: 0; font-family: var(--serif); font-size: clamp(20px, 2.6vw, 28px); line-height: 1.5; }
+  .story blockquote p { margin: 0 0 16px; }
+  .story cite { font-style: normal; font-size: 14px; color: rgba(246, 239, 227, 0.65); letter-spacing: 0.04em; font-family: var(--sans); }
+  @media (max-width: 640px) {
+    .story .wrap { grid-template-columns: 1fr; gap: 20px; }
+    .story .big { writing-mode: horizontal-tb; }
+  }
+
+  /* Menu */
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .dish {
+    position: relative; padding: 28px 26px 26px; border-radius: 18px; background: #fbf7f0;
+    border: 1px solid var(--line); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .dish:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(43, 33, 28, 0.08); }
+  .dish .glyph {
+    position: absolute; right: -6px; top: -14px; font-family: var(--serif); font-size: 112px; line-height: 1;
+    color: rgba(142, 42, 31, 0.07); pointer-events: none;
+  }
+  .dish h3 { margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: 0.12em; }
+  .dish .en { margin: 4px 0 18px; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
+  .dish ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .dish li { font-size: 14px; line-height: 1.4; color: var(--ink-soft); padding-left: 16px; position: relative; }
+  .dish li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+  .dish li span { display: block; font-family: var(--serif); color: var(--ink); font-size: 15px; letter-spacing: 0.04em; }
+  .dish.feature { background: var(--red); color: var(--paper); border-color: transparent; }
+  .dish.feature .glyph { color: rgba(246, 239, 227, 0.1); }
+  .dish.feature .en { color: #f1c98a; }
+  .dish.feature li { color: rgba(246, 239, 227, 0.75); }
+  .dish.feature li span { color: var(--paper); }
+
+  /* Visit */
+  .visit-card {
+    display: grid; grid-template-columns: 1fr 1fr; border-radius: 24px; overflow: hidden;
+    background: var(--ink); color: var(--paper);
+  }
+  .visit-copy { padding: 48px; }
+  .visit-copy h2 { margin: 0 0 14px; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4vw, 42px); }
+  .visit-copy h2 .zh { display: block; font-size: 0.5em; color: var(--gold); letter-spacing: 0.3em; margin-bottom: 8px; }
+  .visit-copy p { margin: 0 0 28px; color: rgba(246, 239, 227, 0.72); line-height: 1.6; }
+  .visit-copy .btn-red { background: var(--gold); color: var(--ink); box-shadow: none; }
+  .visit-copy .btn-red:hover { background: #cf9c46; }
+  .visit-map { position: relative; min-height: 280px; background: #3a2d26; }
+  .visit-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pin { animation: bob 2.6s ease-in-out infinite; transform-origin: center bottom; }
+  @keyframes bob { 50% { transform: translateY(-6px); } }
+  @media (max-width: 760px) {
+    .visit-card { grid-template-columns: 1fr; }
+    .visit-copy { padding: 34px 26px; }
+    .visit-map { min-height: 200px; }
+  }
+
+  footer { padding: 40px 0 56px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-soft); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Gentle reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    .steam path { opacity: 0.4; }
+  }
+</style>
 </head>
 <body>
-<p><a href="order/">Order 点餐</a></p>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="First Taste 頭啖湯, back to top">
+      <span class="seal" aria-hidden="true">湯</span>
+      <span class="logo-text"><b>FIRST TASTE</b><span>頭啖湯</span></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#menu">Menu</a>
+      <a class="nav-cta" href="#visit">Visit us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Cantonese soup house · Carnegie</p>
+        <h1 id="hero-title">
+          <span class="zh" lang="zh-Hant">頭啖湯</span>
+          <span class="en">First Taste</span>
+        </h1>
+        <p class="lede">
+          Double-boiled soups simmered for hours, claypot rice crisped over an open flame,
+          and rich broth noodles — Cantonese comfort, the way it’s made at home.
+          <span class="zh" lang="zh-Hant">原盅燉湯 · 明火煲仔飯 · 濃湯米線</span>
+        </p>
+        <div class="actions">
+          <a class="btn btn-red" href="#menu">
+            Explore the menu
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-line" href="https://maps.app.goo.gl/KSrmA3XoC6f8t3AWA" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0119 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            Get directions
+          </a>
+        </div>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="disc"></div>
+        <svg viewBox="0 0 400 400">
+          <g class="steam">
+            <path d="M170 150c-14-18 14-30 0-50s12-30 0-44"/>
+            <path d="M200 145c-14-18 14-30 0-50s12-30 0-44"/>
+            <path d="M230 150c-14-18 14-30 0-50s12-30 0-44"/>
+          </g>
+          <!-- Lid -->
+          <ellipse cx="200" cy="178" rx="96" ry="18" fill="#6e1f16"/>
+          <path d="M108 176c10-28 50-44 92-44s82 16 92 44" fill="#8e2a1f"/>
+          <rect x="186" y="118" width="28" height="18" rx="7" fill="#6e1f16"/>
+          <!-- Pot -->
+          <path d="M96 190h208c0 70-40 122-104 122S96 260 96 190z" fill="#5a2a1d"/>
+          <path d="M96 190h208c-2 14-6 26-11 37H107c-5-11-9-23-11-37z" fill="#6b3324"/>
+          <path d="M120 232c18 40 46 62 80 62" fill="none" stroke="#f6efe3" stroke-opacity="0.18" stroke-width="6" stroke-linecap="round"/>
+          <!-- Handles -->
+          <path d="M96 200c-22 0-30 10-30 18s10 14 32 10" fill="none" stroke="#5a2a1d" stroke-width="10" stroke-linecap="round"/>
+          <path d="M304 200c22 0 30 10 30 18s-10 14-32 10" fill="none" stroke="#5a2a1d" stroke-width="10" stroke-linecap="round"/>
+          <!-- Burner -->
+          <ellipse cx="200" cy="324" rx="88" ry="10" fill="#2b211c" opacity="0.18"/>
+        </svg>
+        <div class="stamp"><div>原盅<br>燉湯<small>Slow boiled</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="story">
+    <div class="wrap">
+      <div class="big" lang="zh-Hant" aria-hidden="true">頭啖湯</div>
+      <blockquote class="reveal">
+        <p>In Cantonese, <em>tau daam tong</em> — “the first sip of soup” — means getting the very best, before anyone else.</p>
+        <p>Every bowl here is our first taste: soups sealed in their own pots and steamed low and slow, so nothing is lost.</p>
+        <cite>— Our name, and our promise</cite>
+      </blockquote>
+    </div>
+  </div>
+
+  <section id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="menu-title"><span class="zh" lang="zh-Hant">菜單</span>What we cook</h2>
+        <p>A taste of what’s on the stove. Drop in for the full menu.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="dish feature reveal">
+          <span class="glyph" aria-hidden="true">燉</span>
+          <h3 lang="zh-Hant">原盅燉品</h3>
+          <p class="en">Double-boiled soups</p>
+          <ul>
+            <li><span lang="zh-Hant">花膠燉老雞</span>Fish maw with chicken</li>
+            <li><span lang="zh-Hant">花旗參燉竹絲雞</span>Ginseng black chicken</li>
+            <li><span lang="zh-Hant">節瓜瑤柱燉瘦肉</span>Hairy melon, scallop &amp; pork</li>
+          </ul>
+        </article>
+        <article class="dish reveal">
+          <span class="glyph" aria-hidden="true">飯</span>
+          <h3 lang="zh-Hant">明火煲仔飯</h3>
+          <p class="en">Claypot rice</p>
+          <ul>
+            <li><span lang="zh-Hant">臘味煲仔飯</span>Chinese sausage</li>
+            <li><span lang="zh-Hant">豆豉排骨煲仔飯</span>Black bean spare ribs</li>
+            <li><span lang="zh-Hant">冬菇滑雞煲仔飯</span>Chicken &amp; mushroom</li>
+          </ul>
+        </article>
+        <article class="dish reveal">
+          <span class="glyph" aria-hidden="true">麵</span>
+          <h3 lang="zh-Hant">濃湯米線麵</h3>
+          <p class="en">Broth noodles</p>
+          <ul>
+            <li><span lang="zh-Hant">濃湯肥牛米線</span>Sliced beef</li>
+            <li><span lang="zh-Hant">紫菜手打蝦丸米線</span>Seaweed &amp; handmade prawn balls</li>
+            <li><span lang="zh-Hant">濃湯鰻魚米線</span>Eel</li>
+          </ul>
+        </article>
+        <article class="dish reveal">
+          <span class="glyph" aria-hidden="true">煲</span>
+          <h3 lang="zh-Hant">煲仔菜 · 甜品</h3>
+          <p class="en">Hot pots &amp; dessert</p>
+          <ul>
+            <li><span lang="zh-Hant">泡菜海鮮煲</span>Seafood kimchi hot pot</li>
+            <li><span lang="zh-Hant">酸辣海鮮豆腐煲</span>Hot &amp; sour seafood tofu</li>
+            <li><span lang="zh-Hant">鮮磨芝麻糊</span>Fresh-ground black sesame</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="visit-card reveal">
+        <div class="visit-copy">
+          <h2 id="visit-title"><span class="zh" lang="zh-Hant">歡迎光臨</span>Come in for a bowl</h2>
+          <p>Find us in Carnegie, in Melbourne’s south-east. Walk-ins are always welcome.</p>
+          <a class="btn btn-red" href="https://maps.app.goo.gl/KSrmA3XoC6f8t3AWA" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0119 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            Open in Google Maps
+          </a>
+        </div>
+        <div class="visit-map" aria-hidden="true">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+            <g stroke="#f6efe3" stroke-opacity="0.08" stroke-width="14" fill="none">
+              <path d="M-20 80h440M-20 200h440M90-20v340M260-20v340"/>
+            </g>
+            <g stroke="#f6efe3" stroke-opacity="0.05" stroke-width="6" fill="none">
+              <path d="M-20 140h440M-20 255h440M30-20v340M175-20v340M330-20v340"/>
+            </g>
+            <path d="M-20 30 C 120 60, 200 0, 420 50" stroke="#b8893b" stroke-opacity="0.35" stroke-width="5" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
+            <circle cx="200" cy="160" r="46" fill="#b8893b" fill-opacity="0.12"/>
+            <circle cx="200" cy="160" r="22" fill="#b8893b" fill-opacity="0.18"/>
+            <g class="pin">
+              <path d="M200 162c-16-18-26-30-26-44a26 26 0 0152 0c0 14-10 26-26 44z" fill="#8e2a1f"/>
+              <text x="200" y="126" text-anchor="middle" font-size="22" fill="#f6efe3" font-family="Songti TC, Noto Serif TC, serif">湯</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© First Taste <span class="zh" lang="zh-Hant">頭啖湯</span> · Carnegie, Melbourne</span>
+    <span>Walk-ins welcome · 歡迎光臨</span>
+  </div>
+</footer>
+
+<script>
+  // Fade sections in as they scroll into view; everything is visible without it.
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+  }
+</script>
 </body>
 </html>
