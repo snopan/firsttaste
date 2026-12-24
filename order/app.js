@@ -1171,7 +1171,9 @@ function cls(...names) {
 
 // picture is a dish's photo. One that fails to load leaves the tinted
 // placeholder behind it.
-function picture(src) {
+// A dish's image is the name of its photo, which the relay serves.
+function picture(name) {
+  const src = API.replace(/order\/$/, "order/images/") + encodeURIComponent(name);
   return h("img", { src, alt: "", loading: "lazy", decoding: "async", onerror: (e) => e.currentTarget.remove() });
 }
 
