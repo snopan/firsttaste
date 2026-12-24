@@ -31,10 +31,10 @@ let state = {
   table: "",
   menu: null,
   reason: "",
-  cart: new Map(store.get("cart") ?? []), // itemId → qty
+  cart: loadCart(), // cartKey → { itemId, options, qty }; see cartKey
   orders: loadHistory(), // the orders placed from this phone, newest first
   orderId: "", // the order the status view shows
-  sheet: null, // the dish being looked at: { itemId, qty, inCart }
+  sheet: null, // the dish being looked at: { itemId, qty, inCart, picks }
   langMenu: false, // the language menu is open
   notice: "",
   busy: false,
@@ -179,6 +179,12 @@ const strings = {
     tooLarge: "That's a big order! Please order large amounts at the counter.",
     sendFailed: "Couldn't send your order. Check your connection and try again.",
     aDish: "A dish",
+    optionsChanged: (dish) => `The choices for ${dish} just changed. Please add it again.`,
+    required: "Required",
+    optional: "Optional",
+    pickOne: "pick one",
+    pickAny: "pick any",
+    choose: (what) => `Choose ${what}`,
   },
   zh: {
     title: "扫码点餐",
@@ -274,6 +280,12 @@ const strings = {
     tooLarge: "订单数量太多，请到柜台点餐。",
     sendFailed: "订单发送失败，请检查网络后重试。",
     aDish: "有一道菜",
+    optionsChanged: (dish) => `${dish} 的选项刚改了，请重新加入购物车。`,
+    required: "必选",
+    optional: "可选",
+    pickOne: "选一个",
+    pickAny: "可多选",
+    choose: (what) => `请选${what}`,
   },
 };
 
@@ -310,7 +322,7 @@ async function placeOrder() {
   // connection is the same order, never a second one.
   const id = store.get("placing") ?? newUUID();
   store.set("placing", id);
-  const lines = [...state.cart].map(([itemId, qty]) => ({ itemId, qty }));
+  const lines = [...state.cart.values()].map(({ itemId, options, qty }) => ({ itemId, options, qty }));
   show({ busy: true, notice: "" });
   try {
     const order = await api("api/orders", { method: "POST", body: JSON.stringify({ token, id, lines }) });
@@ -326,10 +338,10 @@ async function placeOrder() {
 function placeFailed(err) {
   const code = err.body?.error;
   if (code !== undefined) store.remove("placing"); // the relay answered: a new attempt is a new order
-  if (code === "sold-out" || code === "unknown-item") {
+  if (code === "sold-out" || code === "unknown-item" || code === "bad-options") {
     const dish = dishName(err.body.item);
-    state.cart.delete(err.body.item);
-    show({ busy: false, notice: t("soldOutRemoved", dish) });
+    removeItem(err.body.item);
+    show({ busy: false, notice: t(code === "bad-options" ? "optionsChanged" : "soldOutRemoved", dish) });
     return loadTable({ then: "cart" });
   }
   if (code === "unavailable") return show({ busy: false, view: "unavailable", reason: err.body.reason });
@@ -428,24 +440,96 @@ function openOrder(id) {
 
 // After a rejected or expired order, put its dishes back in the cart.
 function tryAgain(o) {
-  const cart = new Map((o.lines ?? []).map((l) => [l.itemId, l.qty]));
+  const cart = new Map();
+  for (const l of o.lines ?? []) {
+    const options = (l.options ?? []).map(({ group, name }) => ({ group, name }));
+    cart.set(cartKey(l.itemId, options), { itemId: l.itemId, options, qty: l.qty });
+  }
   show({ cart, notice: "" });
   loadTable({ then: cart.size > 0 ? "cart" : "menu" });
 }
 
 // ---- Cart ----
 
-function setQty(itemId, qty) {
-  if (qty <= 0) state.cart.delete(itemId);
-  else state.cart.set(itemId, qty);
+// The cart was saved as [itemId, qty] pairs before dishes had options.
+function loadCart() {
+  const saved = store.get("cart") ?? [];
+  return new Map(saved.map(([key, v]) => [key, typeof v === "number" ? { itemId: key, options: [], qty: v } : v]));
+}
+
+// A cart line is a dish with the choices made for it: the same dish with
+// other choices is another line. A dish without options keeps its id as
+// its key.
+function cartKey(itemId, options) {
+  if (options.length === 0) return itemId;
+  return itemId + "|" + options.map((o) => `${o.group}\u001f${o.name}`).sort().join("\u001e");
+}
+
+function setQty(key, qty) {
+  const line = state.cart.get(key);
+  if (line === undefined) return;
+  if (qty <= 0) state.cart.delete(key);
+  else state.cart.set(key, { ...line, qty });
   show({});
 }
 
+// Adds qty of a dish with these choices, on its line if it has one.
+function addToCart(itemId, options, qty) {
+  const key = cartKey(itemId, options);
+  const have = state.cart.get(key)?.qty ?? 0;
+  state.cart.set(key, { itemId, options, qty: have + qty });
+  show({});
+}
+
+function removeItem(itemId) {
+  for (const [key, line] of state.cart) if (line.itemId === itemId) state.cart.delete(key);
+}
+
+// How many of a dish are in the cart, whatever the choices.
+function itemQty(itemId) {
+  let n = 0;
+  for (const line of state.cart.values()) if (line.itemId === itemId) n += line.qty;
+  return n;
+}
+
+// The cart as the menu prices it: each line with its dish, the choices it
+// came with and its price, theirs included. Lines that no longer fit the
+// menu are left out.
 function cartLines() {
-  return [...state.cart].flatMap(([itemId, qty]) => {
-    const item = findItem(itemId);
-    return item === undefined ? [] : [{ ...item, qty }];
+  return [...state.cart].flatMap(([key, line]) => {
+    const item = findItem(line.itemId);
+    const chosen = item === undefined ? null : resolveOptions(item, line.options);
+    if (chosen === null) return [];
+    const price = chosen.reduce((sum, c) => sum + c.price, item.price);
+    return [{ ...item, key, qty: line.qty, chosen, price }];
   });
+}
+
+// The dish's option groups, in the order it asks them.
+function itemGroups(item) {
+  return (item.options ?? []).flatMap((id) => state.menu?.options?.find((g) => g.id === id) ?? []);
+}
+
+// The choices picked, as the menu has them now, or null if they no longer
+// fit it: a required group missing, or a choice that is gone. Mirrors
+// Menu.Resolve in the relay.
+function resolveOptions(item, picked) {
+  const groups = itemGroups(item);
+  if (groups.length !== (item.options ?? []).length) return null;
+  if (picked.some((p) => !groups.some((g) => g.id === p.group))) return null;
+  const chosen = [];
+  for (const g of groups) {
+    const names = picked.filter((p) => p.group === g.id).map((p) => p.name);
+    if ((g.required && names.length === 0) || (!g.multiple && names.length > 1)) return null;
+    if (names.some((n) => !g.choices.some((c) => c.name === n))) return null;
+    for (const c of g.choices) if (names.includes(c.name)) chosen.push({ group: g.id, ...c, price: c.price ?? 0 });
+  }
+  return chosen;
+}
+
+// "Vermicelli, Add egg +$2.00": a line's choices in the chosen language.
+function optionsText(chosen) {
+  return chosen.map((c) => (c.price ? `${name(c)} +${money(c.price)}` : name(c))).join(", ");
 }
 
 function cartTotal() {
@@ -464,10 +548,15 @@ function findItem(id) {
   return undefined;
 }
 
-// Takes dishes that are gone or sold out out of a saved cart.
+// Takes dishes that are gone or sold out out of a saved cart, and lines
+// whose choices no longer fit the dish.
 function dropMissing(cart, menu) {
-  const ok = new Set(menu.categories.flatMap((c) => c.items.filter((it) => !it.soldOut).map((it) => it.id)));
-  return new Map([...cart].filter(([id]) => ok.has(id)));
+  const items = new Map(menu.categories.flatMap((c) => c.items.filter((it) => !it.soldOut).map((it) => [it.id, it])));
+  const saved = state.menu;
+  state.menu = menu; // resolveOptions reads the groups from it
+  const kept = new Map([...cart].filter(([, line]) => items.has(line.itemId) && resolveOptions(items.get(line.itemId), line.options) !== null));
+  state.menu = saved;
+  return kept;
 }
 
 function dishName(id) {
@@ -634,7 +723,7 @@ function liveOrderCards() {
 }
 
 function itemRow(item) {
-  const qty = state.cart.get(item.id) ?? 0;
+  const qty = itemQty(item.id);
   return h("li", { class: cls("item", item.soldOut && "sold-out", item.image && "has-image") },
     h("button", { class: "item-main", disabled: item.soldOut === true, onclick: () => openSheet(item.id) },
       h("span", { class: "item-text" },
@@ -719,10 +808,55 @@ function scrollToCategory(i) {
 let overlay = null;
 let sheetEl = null;
 
+// A dish without options opens on its cart line, to change how many. One
+// with options always starts afresh: what is picked decides its line.
 function openSheet(itemId) {
-  const inCart = state.cart.get(itemId);
-  state.sheet = { itemId, qty: inCart ?? 1, inCart: inCart !== undefined };
+  const item = findItem(itemId);
+  if (item !== undefined && itemGroups(item).length > 0) {
+    state.sheet = { itemId, qty: 1, inCart: false, picks: {} };
+    return renderSheet();
+  }
+  const inCart = state.cart.get(itemId)?.qty;
+  state.sheet = { itemId, qty: inCart ?? 1, inCart: inCart !== undefined, picks: {} };
   renderSheet();
+}
+
+// Taps a choice: a pick-one group swaps to it, a pick-any group turns it on
+// or off.
+function pickChoice(group, choice) {
+  const picked = state.sheet.picks[group.id] ?? [];
+  let next;
+  if (group.multiple) next = picked.includes(choice) ? picked.filter((n) => n !== choice) : [...picked, choice];
+  else next = picked.includes(choice) && !group.required ? [] : [choice];
+  state.sheet.picks = { ...state.sheet.picks, [group.id]: next };
+  renderSheet();
+}
+
+function sheetPicked() {
+  return Object.entries(state.sheet.picks).flatMap(([group, names]) => names.map((name) => ({ group, name })));
+}
+
+function optionGroup(group) {
+  const picked = state.sheet.picks[group.id] ?? [];
+  return h("fieldset", { class: "option-group" },
+    h("legend", {},
+      h("span", { class: "option-name" }, name(group)),
+      h("span", { class: cls("option-rule", group.required && "required") },
+        `${t(group.required ? "required" : "optional")} · ${t(group.multiple ? "pickAny" : "pickOne")}`),
+    ),
+    h("div", { class: "choices" },
+      ...group.choices.map((c) =>
+        h("button", {
+          class: cls("choice", picked.includes(c.name) && "on"),
+          "aria-pressed": picked.includes(c.name) ? "true" : "false",
+          onclick: () => pickChoice(group, c.name),
+        },
+          h("span", {}, name(c)),
+          c.price ? h("span", { class: "choice-price" }, `+${money(c.price)}`) : null,
+        ),
+      ),
+    ),
+  );
 }
 
 function closeSheet() {
@@ -752,7 +886,16 @@ function renderSheet() {
   const { qty, inCart } = state.sheet;
   const min = inCart ? 0 : 1;
   const setSheetQty = (n) => { state.sheet.qty = Math.max(min, n); renderSheet(); };
-  const confirm = () => { setQty(item.id, qty); closeSheet(); };
+  const groups = itemGroups(item);
+  const missing = groups.find((g) => g.required && (state.sheet.picks[g.id] ?? []).length === 0);
+  const chosen = resolveOptions(item, sheetPicked()) ?? [];
+  const unit = chosen.reduce((sum, c) => sum + c.price, item.price);
+  const confirm = () => {
+    if (groups.length > 0) addToCart(item.id, sheetPicked(), qty);
+    else if (inCart) setQty(item.id, qty);
+    else addToCart(item.id, [], qty);
+    closeSheet();
+  };
   sheetEl.setAttribute("aria-label", name(item));
   sheetEl.replaceChildren(
     h("button", { class: "icon-btn sheet-close", "aria-label": t("close"), onclick: closeSheet }, icon("close")),
@@ -760,6 +903,7 @@ function renderSheet() {
     h("div", { class: "sheet-body" },
       h("h2", {}, name(item)),
       h("p", { class: "sheet-price" }, money(item.price)),
+      ...groups.map(optionGroup),
       h("div", { class: "sheet-qty" },
         h("button", { class: "round", "aria-label": t("less"), disabled: qty <= min, onclick: () => setSheetQty(qty - 1) }, icon("minus")),
         h("span", { class: "sheet-qty-n", "aria-live": "polite" }, String(qty)),
@@ -767,8 +911,9 @@ function renderSheet() {
       ),
     ),
     h("div", { class: "sheet-foot" },
-      h("button", { class: cls("primary", qty === 0 && "danger"), onclick: confirm },
-        qty === 0 ? t("removeFromCart") : inCart ? t("updateCart", money(item.price * qty)) : t("addToCart", money(item.price * qty)),
+      h("button", { class: cls("primary", qty === 0 && "danger"), disabled: missing !== undefined, onclick: confirm },
+        missing !== undefined ? t("choose", name(missing))
+          : qty === 0 ? t("removeFromCart") : inCart ? t("updateCart", money(unit * qty)) : t("addToCart", money(unit * qty)),
       ),
     ),
   );
@@ -803,11 +948,12 @@ function cartView() {
             l.image ? h("span", { class: "media thumb" }, picture(l.image)) : null,
             h("div", { class: "cart-line-text" },
               h("span", { class: "item-name" }, name(l)),
+              l.chosen.length === 0 ? null : h("span", { class: "line-options" }, optionsText(l.chosen)),
               h("span", { class: "muted small" }, money(l.price)),
             ),
             h("div", { class: "cart-line-end" },
               h("span", { class: "line-total" }, money(l.price * l.qty)),
-              stepper(l.id, l.qty),
+              stepper(l.key, l.qty),
             ),
           ),
         ),
@@ -828,11 +974,11 @@ function cartView() {
   ];
 }
 
-function stepper(itemId, qty) {
+function stepper(key, qty) {
   return h("span", { class: "stepper" },
-    h("button", { "aria-label": t("less"), onclick: () => setQty(itemId, qty - 1) }, icon(qty === 1 ? "trash" : "minus")),
+    h("button", { "aria-label": t("less"), onclick: () => setQty(key, qty - 1) }, icon(qty === 1 ? "trash" : "minus")),
     h("span", { class: "qty" }, String(qty)),
-    h("button", { "aria-label": t("more"), onclick: () => setQty(itemId, qty + 1) }, icon("plus")),
+    h("button", { "aria-label": t("more"), onclick: () => setQty(key, qty + 1) }, icon("plus")),
   );
 }
 
@@ -929,7 +1075,8 @@ function orderLines(o) {
     ...(o.lines ?? []).map((l) =>
       h("li", {},
         h("span", { class: "line-qty" }, `${l.qty}×`),
-        h("span", { class: "line-name" }, name(l)),
+        h("span", { class: "line-name" }, name(l),
+          (l.options ?? []).length === 0 ? null : h("span", { class: "line-options" }, optionsText(l.options))),
         h("span", { class: "line-price" }, money(l.price * l.qty)),
       ),
     ),

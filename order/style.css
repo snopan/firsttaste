@@ -209,6 +209,22 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .round:active:not(:disabled) { background: var(--surface); }
 .sheet-foot { position: sticky; bottom: 0; padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); background: #fff; }
 
+/* Choices a dish comes with, e.g. noodle type or extras. */
+.option-group { border: none; margin: 22px 0 0; padding: 0; min-width: 0; }
+.option-group legend { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; padding: 0; margin-bottom: 10px; }
+.option-name { font-size: 17px; font-weight: 700; }
+.option-rule { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.option-rule.required { color: var(--accent); font-weight: 600; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px;
+  border: 1px solid #d6d6d4; border-radius: 999px; font-size: 15px;
+}
+.choice.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; }
+.choice-price { font-size: 13px; color: var(--muted); }
+.choice.on .choice-price { color: inherit; }
+.line-options { display: block; font-size: 13px; color: var(--muted); }
+
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes fade-out { to { opacity: 0; } }
 @keyframes slide-up { from { transform: translateY(100%); } }
