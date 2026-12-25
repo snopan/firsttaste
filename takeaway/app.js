@@ -14,7 +14,7 @@
 // ../order/app.js; keep the two in step.
 
 const BRAND = "頭啖湯";
-const BRAND_EN = "First Taste";
+const BRAND_EN = "First Taste Carnegie";
 const LANGS = [["en", "English"], ["zh", "中文"]];
 // Orders older than this drop out of the history, unless still live.
 const HISTORY_MS = 12 * 60 * 60 * 1000;
