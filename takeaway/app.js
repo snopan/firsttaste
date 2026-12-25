@@ -482,10 +482,17 @@ function setContact(field, value) {
 // waiting on the relay between changes rather than asking over and over.
 const following = new Set();
 
+// A relay that has just restarted (a deploy, a crash) knows no orders until
+// the POS reconnects and sends it its own, which takes seconds and at worst
+// a minute or two. So "no such order" is only believed once it has lasted
+// LOST_AFTER_MS; until then the order shows as it last was.
+const LOST_AFTER_MS = 2 * 60_000;
+
 async function follow(id) {
   if (following.has(id)) return;
   following.add(id);
   let wait = ""; // the first look answers at once
+  let missingSince = null;
   try {
     while (isLive(findOrder(id)?.status)) {
       try {
@@ -494,13 +501,17 @@ async function follow(id) {
         // between two requests is not missed.
         wait = `?wait=25&status=${encodeURIComponent(order.status)}`;
         const before = findOrder(id)?.status;
+        missingSince = null;
         remember(order);
         arrived({ id, before, now: order.status });
       } catch (err) {
         if (err.status === 404) {
-          remember({ id, status: "lost" });
-          show({});
-          return;
+          missingSince ??= Date.now();
+          if (Date.now() - missingSince >= LOST_AFTER_MS) {
+            remember({ id, status: "lost" });
+            show({});
+            return;
+          }
         }
         await sleep(3000);
       }

@@ -355,10 +355,17 @@ function placeFailed(err) {
 // waiting on the relay between changes rather than asking over and over.
 const following = new Set();
 
+// A relay that has just restarted (a deploy, a crash) knows no orders until
+// the POS reconnects and sends it its own, which takes seconds and at worst
+// a minute or two. So "no such order" is only believed once it has lasted
+// LOST_AFTER_MS; until then the order shows as it last was.
+const LOST_AFTER_MS = 2 * 60_000;
+
 async function follow(id) {
   if (following.has(id)) return;
   following.add(id);
   let wait = ""; // the first look answers at once
+  let missingSince = null;
   try {
     while (isLive(findOrder(id)?.status)) {
       try {
@@ -366,13 +373,16 @@ async function follow(id) {
         // The status seen goes with the next wait, so a change that lands
         // between two requests is not missed.
         wait = `?wait=25&status=${encodeURIComponent(order.status)}`;
+        missingSince = null;
         remember(order);
         show({});
       } catch (err) {
         if (err.status === 404) {
-          remember({ id, status: "lost" });
-          show({});
-          return;
+          missingSince ??= Date.now();
+          if (Date.now() - missingSince >= LOST_AFTER_MS) {
+            giveUp(id);
+            return;
+          }
         }
         await sleep(3000);
       }
@@ -384,6 +394,17 @@ async function follow(id) {
 
 function isLive(status) {
   return status === "sending" || status === "pending";
+}
+
+// giveUp ends an order the relay no longer has. One still sending never
+// reached the counter, so it says so, and can be ordered again; one the
+// counter had may still be paid for and made.
+function giveUp(id) {
+  const lost = findOrder(id)?.status === "sending"
+    ? { id, status: "rejected", reason: "unreachable" }
+    : { id, status: "lost" };
+  remember(lost);
+  show({});
 }
 
 // ---- Order history ----
