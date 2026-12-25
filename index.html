@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2a1a28">
 <meta name="description" content="頭啖湯 Carnegie — Cantonese claypot rice cooked over an open flame in Carnegie, Melbourne. Scrape up the crispy rice from the bottom of the pot and mix it through.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://maps.google.com https://www.google.com; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>頭啖湯 Carnegie · Cantonese claypot rice</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a1a28'/%3E%3Crect x='6' y='6' width='52' height='52' rx='4' fill='none' stroke='%23f3eee8' stroke-width='2'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle' fill='%23f3eee8' font-family='serif'%3E湯%3C/text%3E%3C/svg%3E">
 <style>
@@ -36,27 +36,48 @@
 
   /* Header */
   header { border-bottom: 1px solid var(--line); }
-  header .wrap { display: flex; align-items: center; height: 64px; }
-  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .logo .name { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--text); font-size: 20px; }
-  .logo b { font-family: var(--serif); font-size: 18px; letter-spacing: 0.02em; }
-  .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
-  .logo-text small { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  /* As on the takeaway page: 頭啖湯 Carnegie over FIRST TASTE */
+  .logo { display: flex; flex-direction: column; line-height: 1.1; text-decoration: none; }
+  .logo b { font-size: 18px; font-weight: 700; letter-spacing: 0.08em; }
+  .logo small { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
   /* Hero */
-  .hero { padding: 96px 0; text-align: center; }
-  h1 { margin: 0; font-family: var(--serif); font-size: clamp(32px, 5vw, 56px); font-weight: 700; line-height: 1.1; }
-  h1 span { display: block; margin-top: 12px; font-family: var(--sans); font-size: 0.45em; font-weight: 500; letter-spacing: 0.16em; color: var(--muted); }
-  .actions { display: flex; justify-content: center; margin-top: 36px; }
-  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 1px solid var(--text); font-size: 15px; font-weight: 600; text-decoration: none; }
+  .hero { padding: 72px 0 88px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .lockup { display: inline-block; max-width: 100%; border: 1px solid var(--text); padding: 5px; }
+  .lockup > span { display: flex; align-items: center; gap: 20px; border: 1px solid var(--text); padding: 16px 26px; }
+  .lockup .name { flex: none; white-space: nowrap; font-size: clamp(44px, 5.5vw, 64px); line-height: 1; letter-spacing: 0.04em; }
+  .lockup .en { display: flex; flex-direction: column; font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 2.4vw, 28px); line-height: 0.95; white-space: nowrap; }
+  .lockup .en small { margin-top: 8px; font-family: var(--sans); font-size: 9px; letter-spacing: 0.32em; }
+  h1 { margin: 40px 0 0; font-family: var(--serif); font-size: clamp(32px, 4.4vw, 48px); font-weight: 700; line-height: 1.1; }
+  h1 span { display: block; margin-top: 8px; font-family: var(--sans); font-size: 0.45em; font-weight: 500; letter-spacing: 0.16em; color: var(--muted); }
+  .lede { max-width: 30em; margin: 18px 0 0; font-size: 17px; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid var(--text); font-size: 15px; font-weight: 600; text-decoration: none; }
   .btn-solid { background: var(--text); color: var(--bg); }
   .btn:hover { opacity: 0.85; }
-  @media (max-width: 800px) { .hero { padding: 64px 0; } }
+  .hero img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+  @media (max-width: 800px) {
+    .hero { padding: 40px 0 64px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+  }
+  @media (max-width: 420px) {
+    .lockup > span { padding: 14px 18px; gap: 14px; }
+    .lockup .name { font-size: 36px; }
+    .lockup .en { font-size: 18px; }
+  }
+
+  /* Sections */
+  section { padding: 88px 0; border-top: 1px solid var(--line); }
+  h2 { margin: 0 0 12px; font-family: var(--serif); font-size: clamp(28px, 3.6vw, 38px); font-weight: 700; line-height: 1.15; }
+  h2 span { display: block; margin-bottom: 6px; font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: 0.16em; color: var(--muted); }
+  .intro { max-width: 32em; margin: 0; color: var(--muted); font-size: 17px; }
 
   /* Visit */
-  section { padding: 72px 0; border-top: 1px solid var(--line); text-align: center; }
-  h2 { margin: 0; font-family: var(--serif); font-size: clamp(28px, 3.6vw, 38px); font-weight: 700; line-height: 1.15; }
-  h2 span { display: block; margin-bottom: 6px; font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: 0.16em; color: var(--muted); }
+  .visit .wrap { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .visit p { margin: 0; color: var(--muted); }
+  .map { flex: 1 0 100%; height: clamp(260px, 40vw, 400px); border: 0; border-radius: 4px; }
 
   footer { padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -67,8 +88,8 @@
 <header>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="頭啖湯 Carnegie, back to top">
-      <span class="name" lang="zh-Hant" aria-hidden="true">湯</span>
-      <span class="logo-text"><b>頭啖湯 Carnegie</b><small>First Taste</small></span>
+      <b>頭啖湯 Carnegie</b>
+      <small>First Taste</small>
     </a>
   </div>
 </header>
@@ -76,16 +97,35 @@
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <h1>Cantonese claypot rice <span lang="zh-Hans">明火煲仔饭</span></h1>
-      <div class="actions">
-        <a class="btn btn-solid" href="takeaway/">Takeaway</a>
+      <div>
+        <div class="lockup" role="img" aria-label="頭啖湯 Carnegie">
+          <span>
+            <span class="name" lang="zh-Hant">頭啖湯</span>
+            <span class="en"><span>CARNEGIE</span></span>
+          </span>
+        </div>
+        <h1>Cantonese claypot rice <span lang="zh-Hans">明火煲仔饭</span></h1>
+        <p class="lede">
+          Rice and toppings cooked together in a claypot over an open flame, until the bottom turns
+          golden and crisp. Scrape it up, mix it through, and every spoonful is soft and crispy at once.
+        </p>
+        <div class="actions">
+          <a class="btn btn-solid" href="takeaway/">Takeaway</a>
+          <a class="btn" href="https://maps.app.goo.gl/KSrmA3XoC6f8t3AWA" target="_blank" rel="noopener noreferrer">Directions</a>
+        </div>
       </div>
+      <img src="images/claypot-sausage.jpg" alt="Chinese sausage claypot rice, topped with spring onion" width="517" height="517" fetchpriority="high">
     </div>
   </div>
 
-  <section aria-labelledby="visit-title">
+  <section class="visit" id="visit" aria-labelledby="visit-title">
     <div class="wrap">
-      <h2 id="visit-title"><span lang="zh-Hans">欢迎光临</span>Come in for a claypot</h2>
+      <div>
+        <h2 id="visit-title"><span lang="zh-Hans">欢迎光临</span>Come in for a claypot</h2>
+        <p>Carnegie, in Melbourne’s south-east. Walk-ins welcome.</p>
+      </div>
+      <a class="btn btn-solid" href="https://maps.app.goo.gl/KSrmA3XoC6f8t3AWA" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+      <iframe class="map" title="Map showing 頭啖湯 Carnegie" src="https://maps.google.com/maps?q=-37.8850196,145.0580324&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </section>
 </main>
