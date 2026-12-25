@@ -6,8 +6,8 @@
 // per table, so a reload (or the phone locking) comes back to them. The
 // language is kept for every table.
 
-const BRAND = "頭啖湯";
-const BRAND_EN = "Carnegie";
+const BRAND = "頭啖湯 Carnegie";
+const BRAND_EN = "First Taste";
 const LANGS = [["en", "English"], ["zh", "中文"]];
 // Orders older than this drop out of the history, unless still live.
 const HISTORY_MS = 12 * 60 * 60 * 1000;
@@ -598,7 +598,7 @@ let menuScroll = 0;
 
 function render() {
   document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
-  document.title = `${BRAND} ${BRAND_EN} · ${t("title")}`;
+  document.title = `${BRAND} · ${t("title")}`;
   if (lastView === "menu" && state.view !== "menu") menuScroll = scrollY;
   const tabsLeft = document.getElementById("tabs")?.scrollLeft ?? 0;
 

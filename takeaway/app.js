@@ -13,8 +13,8 @@
 // The menu, the dish sheet and the cart work as on the table page,
 // ../order/app.js; keep the two in step.
 
-const BRAND = "頭啖湯";
-const BRAND_EN = "Carnegie";
+const BRAND = "頭啖湯 Carnegie";
+const BRAND_EN = "First Taste";
 const LANGS = [["en", "English"], ["zh", "中文"]];
 // Orders older than this drop out of the history, unless still live.
 const HISTORY_MS = 12 * 60 * 60 * 1000;
@@ -850,7 +850,7 @@ let menuScroll = 0;
 
 function render() {
   document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
-  document.title = `${BRAND} ${BRAND_EN} · ${t("title")}`;
+  document.title = `${BRAND} · ${t("title")}`;
   // The payment form is patched, never rebuilt, while it is up.
   if (state.view === "pay" && lastView === "pay" && payment?.orderId === state.orderId && payment.lang === state.lang) {
     patchPayment(payment);

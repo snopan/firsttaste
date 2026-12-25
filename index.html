@@ -36,74 +36,27 @@
 
   /* Header */
   header { border-bottom: 1px solid var(--line); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  header .wrap { display: flex; align-items: center; height: 64px; }
   .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
   .logo .name { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--text); font-size: 20px; }
   .logo b { font-family: var(--serif); font-size: 18px; letter-spacing: 0.02em; }
-  nav { display: flex; gap: 24px; font-size: 14px; }
-  nav a { text-decoration: none; color: var(--muted); }
-  nav a:hover { color: var(--text); }
-  @media (max-width: 520px) { nav a:not(:last-child) { display: none; } }
+  .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .logo-text small { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
   /* Hero */
-  .hero { padding: 72px 0 88px; }
-  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .lockup { display: inline-block; border: 1px solid var(--text); padding: 5px; }
-  .lockup > span { display: flex; align-items: center; gap: 20px; border: 1px solid var(--text); padding: 16px 26px; }
-  .lockup .name { font-size: clamp(52px, 7vw, 80px); line-height: 1; letter-spacing: 0.04em; }
-  .lockup .en { display: flex; flex-direction: column; font-family: var(--serif); font-weight: 700; font-size: clamp(24px, 3vw, 34px); line-height: 0.95; }
-  .lockup .en small { margin-top: 8px; font-family: var(--sans); font-size: 9px; letter-spacing: 0.32em; }
-  h1 { margin: 40px 0 0; font-family: var(--serif); font-size: clamp(32px, 4.4vw, 48px); font-weight: 700; line-height: 1.1; }
-  h1 span { display: block; margin-top: 8px; font-family: var(--sans); font-size: 0.45em; font-weight: 500; letter-spacing: 0.16em; color: var(--muted); }
-  .lede { max-width: 30em; margin: 18px 0 0; font-size: 17px; color: var(--muted); }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid var(--text); font-size: 15px; font-weight: 600; text-decoration: none; }
+  .hero { padding: 96px 0; text-align: center; }
+  h1 { margin: 0; font-family: var(--serif); font-size: clamp(32px, 5vw, 56px); font-weight: 700; line-height: 1.1; }
+  h1 span { display: block; margin-top: 12px; font-family: var(--sans); font-size: 0.45em; font-weight: 500; letter-spacing: 0.16em; color: var(--muted); }
+  .actions { display: flex; justify-content: center; margin-top: 36px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 1px solid var(--text); font-size: 15px; font-weight: 600; text-decoration: none; }
   .btn-solid { background: var(--text); color: var(--bg); }
   .btn:hover { opacity: 0.85; }
-  .hero img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
-  @media (max-width: 800px) {
-    .hero { padding: 40px 0 64px; }
-    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
-  }
-  @media (max-width: 420px) {
-    .lockup > span { padding: 14px 18px; gap: 14px; }
-  }
-
-  /* Sections */
-  section { padding: 88px 0; border-top: 1px solid var(--line); }
-  h2 { margin: 0 0 12px; font-family: var(--serif); font-size: clamp(28px, 3.6vw, 38px); font-weight: 700; line-height: 1.15; }
-  h2 span { display: block; margin-bottom: 6px; font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: 0.16em; color: var(--muted); }
-  .intro { max-width: 32em; margin: 0; color: var(--muted); font-size: 17px; }
-
-  /* What is claypot rice */
-  .how .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .how img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
-  .steps { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 22px; counter-reset: step; }
-  .steps li { display: grid; grid-template-columns: 36px 1fr; counter-increment: step; }
-  .steps li::before { content: counter(step); font-family: var(--serif); font-size: 26px; line-height: 1.1; color: var(--accent); }
-  .steps b { display: block; font-size: 16px; }
-  .steps p { margin: 2px 0 0; color: var(--muted); }
-  @media (max-width: 800px) { .how .wrap { grid-template-columns: 1fr; gap: 36px; } }
-
-  /* Menu */
-  .menu-head { margin-bottom: 40px; }
-  .group + .group { margin-top: 48px; }
-  .group h3 { margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
-  .group > p { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
-  .items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
-  .items li { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-  .items li span { display: block; font-size: 16px; color: var(--text); }
-  .others { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-  .others .items { grid-template-columns: 1fr; }
-  @media (max-width: 760px) {
-    .items { grid-template-columns: 1fr; }
-    .others { grid-template-columns: 1fr; gap: 0; }
-    .others .group { margin-top: 48px; }
-  }
+  @media (max-width: 800px) { .hero { padding: 64px 0; } }
 
   /* Visit */
-  .visit .wrap { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
-  .visit p { margin: 0; color: var(--muted); }
+  section { padding: 72px 0; border-top: 1px solid var(--line); text-align: center; }
+  h2 { margin: 0; font-family: var(--serif); font-size: clamp(28px, 3.6vw, 38px); font-weight: 700; line-height: 1.15; }
+  h2 span { display: block; margin-bottom: 6px; font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: 0.16em; color: var(--muted); }
 
   footer { padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -115,113 +68,24 @@
   <div class="wrap">
     <a class="logo" href="#top" aria-label="頭啖湯 Carnegie, back to top">
       <span class="name" lang="zh-Hant" aria-hidden="true">湯</span>
-      <b>頭啖湯 Carnegie</b>
+      <span class="logo-text"><b>頭啖湯 Carnegie</b><small>First Taste</small></span>
     </a>
-    <nav aria-label="Sections">
-      <a href="#claypot">Claypot rice</a>
-      <a href="#menu">Menu</a>
-      <a href="#visit">Visit</a>
-    </nav>
   </div>
 </header>
 
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <div>
-        <div class="lockup" role="img" aria-label="頭啖湯 Carnegie">
-          <span>
-            <span class="name" lang="zh-Hant">頭啖湯</span>
-            <span class="en"><span>CARNEGIE</span></span>
-          </span>
-        </div>
-        <h1>Cantonese claypot rice <span lang="zh-Hans">明火煲仔饭</span></h1>
-        <p class="lede">
-          Rice and toppings cooked together in a claypot over an open flame, until the bottom turns
-          golden and crisp. Scrape it up, mix it through, and every spoonful is soft and crispy at once.
-        </p>
-        <div class="actions">
-          <a class="btn btn-solid" href="#menu">See the menu</a>
-          <a class="btn" href="https://maps.app.goo.gl/KSrmA3XoC6f8t3AWA" target="_blank" rel="noopener noreferrer">Directions</a>
-        </div>
+      <h1>Cantonese claypot rice <span lang="zh-Hans">明火煲仔饭</span></h1>
+      <div class="actions">
+        <a class="btn btn-solid" href="takeaway/">Takeaway</a>
       </div>
-      <img src="images/claypot-sausage.jpg" alt="Chinese sausage claypot rice, topped with spring onion" width="517" height="517" fetchpriority="high">
     </div>
   </div>
 
-  <section class="how" id="claypot" aria-labelledby="how-title">
+  <section aria-labelledby="visit-title">
     <div class="wrap">
-      <img src="images/claypot-chicken.jpg" alt="Chicken and mushroom claypot rice with a fried egg and Chinese sausage" width="500" height="500" loading="lazy">
-      <div>
-        <h2 id="how-title"><span lang="zh-Hans">什么是煲仔饭？</span>New to claypot rice?</h2>
-        <p class="intro">It’s the dish we’re known for, and the best part is at the bottom of the pot.</p>
-        <ol class="steps">
-          <li><div><b>Cooked over fire</b><p>The rice soaks up the juices from the toppings, while the heat underneath turns the bottom layer into crispy rice, 饭焦.</p></div></li>
-          <li><div><b>Scrape the bottom</b><p>Run your spoon around the pot and lift up the crust. Don’t leave any behind.</p></div></li>
-          <li><div><b>Mix it together</b><p>Stir the crispy rice through the soft rice and toppings, so every spoonful is soft and crispy.</p></div></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section id="menu" aria-labelledby="menu-title">
-    <div class="wrap">
-      <div class="menu-head">
-        <h2 id="menu-title"><span lang="zh-Hans">菜单</span>What we cook</h2>
-        <p class="intro">A taste of the menu. Come in for the full list.</p>
-      </div>
-
-      <div class="group">
-        <h3>Claypot rice · 煲仔饭</h3>
-        <p>Our speciality, with almost twenty kinds to choose from.</p>
-        <ul class="items">
-          <li><span lang="zh-Hans">腊味煲仔饭</span>Chinese sausage</li>
-          <li><span lang="zh-Hans">冬菇滑鸡煲仔饭</span>Chicken &amp; mushroom</li>
-          <li><span lang="zh-Hans">豆豉排骨煲仔饭</span>Black bean spare ribs</li>
-          <li><span lang="zh-Hans">咸鱼肉饼煲仔饭</span>Salted fish &amp; pork patty</li>
-          <li><span lang="zh-Hans">X.O.酱手打虾丸煲仔饭</span>XO sauce &amp; handmade prawn balls</li>
-          <li><span lang="zh-Hans">黑椒牛柳煲仔饭</span>Black pepper beef fillet</li>
-          <li><span lang="zh-Hans">鳗鱼煲仔饭</span>Eel</li>
-          <li><span lang="zh-Hans">梅菜肉饼煲仔饭</span>Preserved mustard greens &amp; pork patty</li>
-        </ul>
-      </div>
-
-      <div class="others">
-        <div class="group">
-          <h3>Soups · 炖品</h3>
-          <ul class="items">
-            <li><span lang="zh-Hans">花胶炖老鸡</span>Fish maw with chicken</li>
-            <li><span lang="zh-Hans">花旗参炖竹丝鸡</span>Ginseng black chicken</li>
-            <li><span lang="zh-Hans">节瓜瑶柱炖瘦肉</span>Hairy melon, scallop &amp; pork</li>
-          </ul>
-        </div>
-        <div class="group">
-          <h3>Noodles · 米线</h3>
-          <ul class="items">
-            <li><span lang="zh-Hans">浓汤肥牛米线</span>Sliced beef</li>
-            <li><span lang="zh-Hans">紫菜手打虾丸米线</span>Seaweed &amp; prawn balls</li>
-            <li><span lang="zh-Hans">浓汤鳗鱼米线</span>Eel</li>
-          </ul>
-        </div>
-        <div class="group">
-          <h3>Hot pots · 煲仔菜</h3>
-          <ul class="items">
-            <li><span lang="zh-Hans">泡菜海鲜煲</span>Seafood kimchi hot pot</li>
-            <li><span lang="zh-Hans">酸辣海鲜豆腐煲</span>Hot &amp; sour seafood tofu</li>
-            <li><span lang="zh-Hans">鲜磨芝麻糊</span>Fresh-ground black sesame</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="visit" id="visit" aria-labelledby="visit-title">
-    <div class="wrap">
-      <div>
-        <h2 id="visit-title"><span lang="zh-Hans">欢迎光临</span>Come in for a claypot</h2>
-        <p>Carnegie, in Melbourne’s south-east. Walk-ins welcome.</p>
-      </div>
-      <a class="btn btn-solid" href="https://maps.app.goo.gl/KSrmA3XoC6f8t3AWA" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+      <h2 id="visit-title"><span lang="zh-Hans">欢迎光临</span>Come in for a claypot</h2>
     </div>
   </section>
 </main>
