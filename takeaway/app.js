@@ -16,6 +16,8 @@
 const BRAND = "頭啖湯 Carnegie";
 const BRAND_EN = "First Taste";
 const LANGS = [["en", "English"], ["zh", "中文"]];
+// LANG_SHORT is the chosen language as shown beside the globe.
+const LANG_SHORT = { en: "EN", zh: "中文" };
 // Orders older than this drop out of the history, unless still live.
 const HISTORY_MS = 12 * 60 * 60 * 1000;
 // An unpaid order is reused while the cart stays the same, but not for
@@ -920,9 +922,9 @@ function langMenu() {
   const open = state.langMenu;
   return h("div", { class: "lang-menu" },
     h("button", {
-      class: "icon-btn", "aria-label": "Language 语言", "aria-haspopup": "true", "aria-expanded": open ? "true" : "false",
+      class: "icon-btn lang-btn", "aria-label": "Language 语言", "aria-haspopup": "true", "aria-expanded": open ? "true" : "false",
       onclick: () => show({ langMenu: !open }),
-    }, icon("globe")),
+    }, icon("globe"), h("span", { class: "lang-current", lang: state.lang === "zh" ? "zh-CN" : "en" }, LANG_SHORT[state.lang])),
     !open ? null : h("ul", { class: "lang-list", role: "menu" },
       ...LANGS.map(([lang, label]) =>
         h("li", {},

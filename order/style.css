@@ -92,6 +92,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 
 .lang-menu { position: relative; }
 .lang-menu .icon-btn[aria-expanded="true"] { background: var(--surface); }
+.lang-btn { width: auto; gap: 4px; padding: 0 10px 0 8px; border-radius: 20px; }
+.lang-current { font-size: 14px; font-weight: 600; white-space: nowrap; }
 .lang-list {
   position: absolute; top: calc(100% + 6px); right: 0; z-index: 10; min-width: 168px; margin: 0; padding: 6px;
   list-style: none; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
