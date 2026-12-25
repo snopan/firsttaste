@@ -1,0 +1,29 @@
+/* What the takeaway page adds to ../order/style.css. */
+
+/* -- Name and phone -- */
+.contact { margin-top: 16px; }
+.contact h2 { font-size: 17px; margin-bottom: 2px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: 14px; font-weight: 600; }
+.field input {
+  font: inherit; font-size: 17px; font-weight: 400; min-height: 50px; padding: 0 14px;
+  border: 1px solid #d6d6d4; border-radius: var(--radius); background: #fff; color: var(--text);
+}
+.field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+/* -- Paying -- */
+.pay { display: flex; flex-direction: column; gap: 16px; }
+.pay-head h1 { margin-bottom: 2px; }
+.express { min-height: 54px; }
+.express[hidden], .or-divider[hidden], .notice[hidden] { display: none; }
+.or-divider { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--muted); font-size: 14px; }
+.or-divider::before, .or-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.pay-foot { display: grid; gap: 10px; }
+.pay-foot .icon { width: 14px; height: 14px; vertical-align: -2px; }
+
+/* -- Status -- */
+.hero-status .who { font-size: 18px; font-weight: 600; margin: -4px 0 12px; }
+.hero-status.ready .code { color: var(--ok); }
+.live-card.live-ready { background: var(--ok-bg); border-color: #b5dfc2; }
+.live-card.live-ready > .icon, .live-card.live-ready .live-icon, .live-card.live-ready .live-text span { color: var(--ok); }
+.pill-ready, .pill-collected { background: var(--ok-bg); color: var(--ok); }
+.pill-confirming, .pill-awaiting-payment { background: #eef1fd; color: #3446b8; }

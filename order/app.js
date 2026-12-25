@@ -363,7 +363,9 @@ async function follow(id) {
     while (isLive(findOrder(id)?.status)) {
       try {
         const order = await api(`api/orders/${id}${wait}`);
-        wait = "?wait=25";
+        // The status seen goes with the next wait, so a change that lands
+        // between two requests is not missed.
+        wait = `?wait=25&status=${encodeURIComponent(order.status)}`;
         remember(order);
         show({});
       } catch (err) {

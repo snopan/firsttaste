@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<!-- GitHub Pages sends no headers of our own, so these stand in for them.
+     connect-src must list the relay's API (API in app.js). The js.stripe.com,
+     hooks.stripe.com and api.stripe.com entries are what Stripe.js needs
+     for its payment form, Apple Pay and Google Pay; Stripe.js sets inline
+     styles on its frames, hence style-src 'unsafe-inline'. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.stripe.com https://*.js.stripe.com; frame-src https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.stripe.com https://api.firsttaste.com.au http://localhost:8090; connect-src https://api.stripe.com https://api.firsttaste.com.au http://localhost:8090; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>頭啖湯 · Takeaway</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../order/style.css">
+<link rel="stylesheet" href="style.css">
+<!-- Stripe asks that Stripe.js is always loaded from js.stripe.com, never
+     bundled or copied. It loads before app.js runs; if it is blocked the
+     menu still works and the payment step says so. -->
+<script src="https://js.stripe.com/v3/"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main id="app"><div class="empty"><p class="muted">…</p></div></main>
+<noscript><p class="center">Please turn on JavaScript to order takeaway, or order at the counter. 请开启 JavaScript，或到柜台点餐。</p></noscript>
+</body>
+</html>
