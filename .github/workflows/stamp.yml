@@ -1,0 +1,10 @@
+# Fails when a page's scripts or stylesheets changed without their ?v=
+# stamps (see stamp.py), which would let phones mix old and new files.
+name: stamps
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 stamp.py --check
